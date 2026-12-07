@@ -1,14 +1,17 @@
 import { motion } from "motion/react";
 import { cn } from "../utils";
-import ToroidLogo from "/ToroidLogo3.svg";
 import { Link, useLocation, useNavigate } from "react-router";
 import {
     HomeIcon as HomeOutline,
     InformationCircleIcon as InfoOutline,
+    SunIcon,
+    MoonIcon,
 } from "@heroicons/react/24/outline";
 import { HomeIcon, InformationCircleIcon } from "@heroicons/react/24/solid";
 import { useToroid } from "../store";
 import { useEffect } from "react";
+import { Toroid } from "./Toroid";
+import { HoverCard, Switch } from "@mantine/core";
 
 const links = [
     {
@@ -64,25 +67,7 @@ export function Navbar() {
                     navigate("/");
                 }}
             >
-                <motion.img
-                    src={ToroidLogo}
-                    className="h-10 origin-center rotate-0"
-                    animate={{
-                        rotate: [null, "-15deg", "15deg", "0deg"],
-                    }}
-                    transition={{ duration: 20, repeat: Infinity }}
-                />
-                <motion.div
-                    className={cn(
-                        "font-bold font-[Google_Sans] text-4xl ml-auto sm:ml-0",
-                        "origin-bottom-left",
-                    )}
-                    whileHover={{
-                        rotate: "-4deg",
-                    }}
-                >
-                    Toroid
-                </motion.div>
+                <Toroid variant="full" />
                 <span className="font-extralight text-3xl ml-auto">LMS</span>
             </div>
             <div className="flex flex-col gap-3 px-6">
@@ -90,7 +75,7 @@ export function Navbar() {
                     className={cn(
                         "h-full w-full flex flex-col rounded-lg cursor-pointer",
                         "hover:bg-gray-100 transition-colors p-2 mb-40",
-                        loc.pathname === "/artist" && "bg-gray-200"
+                        loc.pathname === "/artist" && "bg-gray-200",
                     )}
                     whileTap={{
                         scale: 0.98,
@@ -127,6 +112,46 @@ export function Navbar() {
                         </MotionLink>
                     );
                 })}
+            </div>
+            <div className="mt-auto flex justify-center pb-10">
+                <HoverCard width={220} shadow="md">
+                    <HoverCard.Target>
+                        <div className="cursor-not-allowed">
+                            <Switch
+                                size="xl"
+                                thumbIcon={
+                                    <SunIcon
+                                        className="size-6"
+                                        strokeWidth={2.2}
+                                        fill="var(--color-amber-300)"
+                                        stroke="var(--color-amber-400)"
+                                    />
+                                }
+                                offLabel={
+                                    <MoonIcon
+                                        className="size-6"
+                                        strokeWidth={2.2}
+                                        fill="#ababab"
+                                        stroke="#909090"
+                                    />
+                                }
+                                color="yellow"
+                                // disabled
+                                className="pointer-events-none"
+                                classNames={{
+                                    thumb: "outline-[3.5px] outline-amber-400",
+                                }}
+                            />
+                        </div>
+                    </HoverCard.Target>
+                    <HoverCard.Dropdown className="px-3!">
+                        <div className="text-sm text-gray-700">
+                            Dark mode has been disabled by your organization. If
+                            you think is a mistake, please contact your system
+                            administrator for assistance.
+                        </div>
+                    </HoverCard.Dropdown>
+                </HoverCard>
             </div>
         </div>
     );

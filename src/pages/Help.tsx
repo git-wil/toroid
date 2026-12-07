@@ -34,6 +34,7 @@ export function Help() {
                         "border-b-2 border-transparent",
                         "data-active:border-b-gray-500",
                         "transition-colors duration-300",
+                        "cursor-pointer"
                     ),
                     chevron: cn(
                         "order-last transition-transform",

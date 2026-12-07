@@ -2,6 +2,7 @@ import { AppShell } from "@mantine/core";
 import { Navbar } from "./components/Navbar";
 import { Outlet } from "react-router";
 import { motion } from "motion/react";
+import { Footer } from "./components/Footer";
 
 export function Layout() {
     return (
@@ -10,18 +11,23 @@ export function Layout() {
                 width: 270,
                 breakpoint: "sm",
             }}
+            footer={{
+                height: 150,
+                offset: true
+            }}
             classNames={{
                 section: "bg-black",
             }}
             withBorder={false}
+            layout="alt"
         >
             <AppShell.Navbar>
                 <Navbar />
             </AppShell.Navbar>
 
-            <AppShell.Main className="bg-gray-100">
+            <AppShell.Main className="bg-gray-100" style={{height: "calc(100dvh - var(--app-shell-footer-height))"}}>
                 <motion.div
-                    className="w-full h-screen"
+                    className="size-full"
                     initial={{
                         opacity: 0,
                         translateX: "-20%",
@@ -41,6 +47,9 @@ export function Layout() {
                     <Outlet />
                 </motion.div>
             </AppShell.Main>
+            <AppShell.Footer>
+                <Footer />
+            </AppShell.Footer>
         </AppShell>
     );
 }

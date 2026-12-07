@@ -6,7 +6,7 @@ export function Artist() {
     const artistID = useToroid((s) => s.artistID);
     const date = new Date();
     return (
-        <div className="max-w-1/2 mx-auto py-8 flex gap-4 flex-col">
+        <div className="max-w-2/3 mx-auto py-8 flex gap-4 flex-col">
             <div className="text-2xl font-extralight">Welcome,</div>
             <div className="font-medium text-xl">Artíst {artistID}</div>
             <Paper radius="sm" withBorder className="mt-6 pr-0 h-full">
@@ -14,7 +14,7 @@ export function Artist() {
                     Your Contract
                 </div>
                 <ScrollArea
-                    h={720}
+                    h={450}
                     className="font-mono p-4"
                     offsetScrollbars
                     type="auto"
