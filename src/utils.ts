@@ -12,3 +12,7 @@ export function reset(state: ToroidState) {
     state.setArtistID("");
     state.setProgress(0);
 }
+
+export type SlotsToClasses<S extends string> = {
+  [key in S]?: Exclude<ClassValue, 0n>;
+};

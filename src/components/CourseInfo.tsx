@@ -4,6 +4,7 @@ import {
     CalendarDaysIcon,
     ClockIcon,
     ArrowRightIcon,
+    CheckIcon,
 } from "@heroicons/react/24/outline";
 import {
     Paper,
@@ -28,6 +29,8 @@ export function CourseInfo({
     return (
         <motion.div
             className="flex gap-8 flex-col xl:flex-row -z-10"
+            initial={{opacity: 0}}
+            animate={{opacity: 1}}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
         >
@@ -84,7 +87,7 @@ export function CourseInfo({
                 )}
                 component={motion.div}
                 exit={{ translateX: "-50%" }}
-                transition={{ duration: 0.3, ease: "easeIn", delay: 0.075}}
+                transition={{ duration: 0.3, ease: "easeIn", delay: 0.075 }}
             >
                 <AspectRatio
                     ratio={1}
@@ -145,7 +148,7 @@ export function CourseInfo({
                                 "whitespace-nowrap mb-5",
                             )}
                         >
-                            <ClockIcon className="size-6 mr-2" />8 minutes
+                            <ClockIcon className="size-6 mr-2" />18 minutes
                         </div>
                         <Button
                             variant="light"
@@ -154,11 +157,22 @@ export function CourseInfo({
                             className="cursor-pointer!"
                             onClick={() => onStart()}
                         >
-                            Start{" "}
-                            <ArrowRightIcon
-                                className="size-4 ml-1"
-                                strokeWidth={2.5}
-                            />
+                            {progress === 0
+                                ? "Start "
+                                : progress === 100
+                                  ? "Complete"
+                                  : "Continue "}
+                            {progress !== 100 ? (
+                                <ArrowRightIcon
+                                    className="size-4 ml-1"
+                                    strokeWidth={2.5}
+                                />
+                            ) : (
+                                <CheckIcon
+                                    className="size-4 ml-1"
+                                    strokeWidth={2.5}
+                                />
+                            )}
                         </Button>
                     </div>
                 </div>

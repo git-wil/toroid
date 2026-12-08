@@ -8,7 +8,7 @@ import { HashRouter, Route, Routes } from "react-router";
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <MantineProvider>
+        <MantineProvider theme={{cursorType: "pointer"}}>
             <VideoPlayer>
                 <HashRouter>
                     <Routes>

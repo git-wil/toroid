@@ -3,14 +3,16 @@ import { useToroid } from "../store";
 import { useState } from "react";
 import { CourseInfo } from "../components/CourseInfo";
 import { AnimatePresence } from "motion/react";
-import { Segment1 } from "../components/segments/Segment1";
+import { SEGMENTS } from "../components/AllSegments";
+import { ContentSegment } from "../components/Segment";
 // import { VideoElement } from "../components/VideoElement";
 // import wwdc from "/wwdc.mp4";
 
 export function Body() {
     const progress = useToroid((s) => s.progress);
+    const setProgress = useToroid((s) => s.setProgress);
     const [start, setStart] = useState(false);
-
+    const [forward, setForward] = useState(true);
     return (
         <div className="size-full overflow-hidden min-h-0">
             <div
@@ -45,16 +47,42 @@ export function Body() {
                 </div>
             </div>
             <div className="h-[calc(100%-var(--spacing)*20)] box-border p-8">
-                <AnimatePresence>
+                <AnimatePresence mode="wait" custom={forward} initial={true}>
                     {!start && (
                         <CourseInfo
                             progress={progress}
                             onStart={() => setStart(true)}
                         />
                     )}
-                </AnimatePresence>
-                <AnimatePresence>
-                    {start && progress === 0 && <Segment1 />}
+                    {SEGMENTS.map((seg, i) =>
+                        start && progress === seg.progress ? (
+                            <ContentSegment
+                                key={i}
+                                segment={seg}
+                                isForward={forward}
+                                onNext={() => {
+                                    setForward(true);
+                                    setProgress(seg.endProgress);
+                                }}
+                                onPrev={
+                                    i === 0
+                                        ? undefined
+                                        : () => {
+                                            setForward(false);
+                                              setProgress(
+                                                  SEGMENTS[i - 1].progress,
+                                              );
+                                          }
+                                }
+                            />
+                        ) : null,
+                    )}
+                    {start && progress === 100 &&  (
+                        <CourseInfo
+                            progress={progress}
+                            onStart={() => setStart(true)}
+                        />
+                    )}
                 </AnimatePresence>
             </div>
         </div>
