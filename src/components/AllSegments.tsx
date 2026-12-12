@@ -1,10 +1,10 @@
 import { cn } from "../utils";
-import Scene1 from "/Scene1.2.mp4";
-import Scene2 from "/Scene2.mp4";
-import Scene3 from "/Scene3.mp4";
-import Scene4 from "/Scene4.2.mp4";
-import Scene5 from "/Scene5.3.mp4";
-import Scene6 from "/Scene6.mp4";
+// import Scene1 from "/Scene1.2.mp4";
+// import Scene2 from "/Scene2.mp4";
+// import Scene3 from "/Scene3.mp4";
+// import Scene4 from "/Scene4.2.mp4";
+// import Scene5 from "/Scene5.3.mp4";
+// import Scene6 from "/Scene6.mp4";
 import DevicePhoto from "/ToroidDevice.png";
 import CollectorPhoto from "/visionpro.jpg";
 import CollectorPhoto2 from "/visionpro3.jpg";
@@ -56,7 +56,7 @@ export const SEGMENTS: Segment[] = [
         progress: 0,
         endProgress: 5,
         type: "video",
-        url: Scene1,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene1.2.mp4",
     },
     {
         progress: 5,
@@ -100,7 +100,7 @@ export const SEGMENTS: Segment[] = [
         progress: 20,
         endProgress: 25,
         type: "video",
-        url: Scene2,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene2.mp4",
     },
     {
         progress: 25,
@@ -160,7 +160,7 @@ export const SEGMENTS: Segment[] = [
         progress: 30,
         endProgress: 35,
         type: "video",
-        url: Scene3,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene3.mp4",
     },
     {
         progress: 35,
@@ -309,7 +309,7 @@ export const SEGMENTS: Segment[] = [
         progress: 40,
         endProgress: 45,
         type: "video",
-        url: Scene4,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene4.2.mp4",
     },
     {
         progress: 45,
@@ -466,13 +466,13 @@ export const SEGMENTS: Segment[] = [
         progress: 50,
         endProgress: 60,
         type: "video",
-        url: Scene5,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene5.3.mp4",
     },
     {
         progress: 60,
         endProgress: 99,
         type: "video",
-        url: Scene6,
+        url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene6.mp4",
     },
     {
         progress: 99,
