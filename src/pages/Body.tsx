@@ -37,7 +37,7 @@ export function Body() {
                     >
                         My Assignments
                     </div>
-                    <div>
+                    <div className="overflow-auto max-h-full ">
                         Listed below are the onboarding courses assigned to you
                         for your position.
                         <br />

@@ -5,6 +5,12 @@ import { cn } from "../utils";
 // import Scene4 from "/Scene4.2.mp4";
 // import Scene5 from "/Scene5.3.mp4";
 // import Scene6 from "/Scene6.mp4";
+import Scene1Captions from "/Scene1Captions.vtt";
+import Scene2Captions from "/Scene2Captions.vtt";
+import Scene3Captions from "/Scene3Captions.vtt";
+import Scene4Captions from "/Scene4Captions.vtt";
+import Scene5Captions from "/Scene5Captions.vtt";
+import Scene6Captions from "/Scene6Captions.vtt";
 import DevicePhoto from "/ToroidDevice.png";
 import CollectorPhoto from "/visionpro.jpg";
 import CollectorPhoto2 from "/visionpro3.jpg";
@@ -21,6 +27,7 @@ export type BaseSegment = {
 export type VideoSegment = BaseSegment & {
     type: "video";
     url: string;
+    captions?: string;
     isAnnoying?: boolean;
 };
 
@@ -57,6 +64,7 @@ export const SEGMENTS: Segment[] = [
         endProgress: 5,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene1.2.mp4",
+        captions: Scene1Captions,
     },
     {
         progress: 5,
@@ -101,6 +109,7 @@ export const SEGMENTS: Segment[] = [
         endProgress: 25,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene2.mp4",
+        captions: Scene2Captions
     },
     {
         progress: 25,
@@ -161,6 +170,7 @@ export const SEGMENTS: Segment[] = [
         endProgress: 35,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene3.mp4",
+        captions: Scene3Captions
     },
     {
         progress: 35,
@@ -310,6 +320,7 @@ export const SEGMENTS: Segment[] = [
         endProgress: 45,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene4.2.mp4",
+        captions: Scene4Captions
     },
     {
         progress: 45,
@@ -328,7 +339,7 @@ export const SEGMENTS: Segment[] = [
                     </div>
                 ),
                 back: (
-                    <div className="text-lg max-w-4/5 m-auto">
+                    <div className="text-lg max-w-4/5 m-auto overflow-y-auto">
                         Supported by the same system that our magnanimous
                         founder, Dr. Samantha Mantal, received her Nobel Prize
                         for in 2020, the Supermaterial Collector Version 5 is
@@ -339,7 +350,7 @@ export const SEGMENTS: Segment[] = [
                                 "gap-10 py-6",
                             )}
                         >
-                            <div className="pt-2 w-1/2">
+                            <div className="pt-2 flex-2 min-w-0">
                                 Without the need for an external computational
                                 device or battery, the Version 5 simply connects
                                 your mind to your collection tank. Our on-device
@@ -348,13 +359,19 @@ export const SEGMENTS: Segment[] = [
                                 directly into supermaterials. Simply plug in and
                                 start thinking!
                             </div>
-                            <div className="flex gap-10 w-3/5">
+                            <div className="overflow-hidden flex gap-10 flex-3">
                                 <img
-                                    className="w-1/2 object-cover rounded-xl"
+                                    className={cn(
+                                        "w-1/2 object-cover rounded-xl",
+                                        "min-w-0 max-h-75",
+                                    )}
                                     src={CollectorPhoto}
                                 />
                                 <img
-                                    className="w-1/2 object-cover rounded-xl"
+                                    className={cn(
+                                        "w-1/2 object-cover rounded-xl",
+                                        "min-w-0 max-h-75",
+                                    )}
                                     src={DevicePhoto}
                                 />
                             </div>
@@ -398,7 +415,7 @@ export const SEGMENTS: Segment[] = [
                                 "gap-8 py-4",
                             )}
                         >
-                            <div className="pt-2 w-1/2">
+                            <div className="pt-2 min-w-0 flex-2">
                                 Additionally, firmware updates from the
                                 Integrated Neurosoftware team have improved
                                 capture rates to 99.9%, which means that, while
@@ -406,9 +423,17 @@ export const SEGMENTS: Segment[] = [
                                 thoughts will be directly converted to
                                 supermaterial.
                             </div>
-                            <div className="flex gap-10 w-3/5 bg-black p-4 rounded-xl">
+                            <div
+                                className={cn(
+                                    "overflow-hidden flex gap-10 flex-3",
+                                    "bg-black p-4 rounded-xl max-h-60" ,
+                                )}
+                            >
                                 <img
-                                    className="w-full object-cover "
+                                    className={cn(
+                                        "w-full object-contain",
+                                        "min-w-0",
+                                    )}
                                     src={CollectorPhoto2}
                                 />
                             </div>
@@ -467,12 +492,14 @@ export const SEGMENTS: Segment[] = [
         endProgress: 60,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene5.3.mp4",
+        captions: Scene5Captions
     },
     {
         progress: 60,
         endProgress: 99,
         type: "video",
         url: "https://github.com/git-wil/toroid/raw/refs/heads/main/assets/Scene6.mp4",
+        captions: Scene6Captions
     },
     {
         progress: 99,
@@ -495,7 +522,10 @@ export const SEGMENTS: Segment[] = [
                                 "rounded-2xl",
                             )}
                         >
-                            <img src={Congrats} className="w-full rounded-2xl"/>
+                            <img
+                                src={Congrats}
+                                className="w-full rounded-2xl"
+                            />
                         </div>
                     </div>
                 ),

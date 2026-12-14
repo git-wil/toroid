@@ -41,13 +41,20 @@ export function FlipCard({
                         classNames?.front,
                     )}
                 >
-                    <div className={cn("text-2xl font-semibold text-gray-800")}>
+                    <div
+                        className={cn(
+                            "text-2xl font-semibold text-gray-800",
+                            "grow-0",
+                        )}
+                    >
                         {card.frontHeader}
                     </div>
 
                     <div
                         className={cn(
                             "text-gray-600 whitespace-pre-wrap text-lg",
+                            "flex-1 h-full min-h-0 overflow-y-auto",
+                            "overscroll-none",
                         )}
                     >
                         {card.front}
@@ -66,13 +73,20 @@ export function FlipCard({
                         classNames?.back,
                     )}
                 >
-                    <div className={cn("text-2xl font-semibold text-gray-800")}>
+                    <div
+                        className={cn(
+                            "text-2xl font-semibold text-gray-800",
+                            "grow-0",
+                        )}
+                    >
                         {card.backHeader ?? card.frontHeader}
                     </div>
 
                     <div
                         className={cn(
                             "text-gray-600 whitespace-pre-wrap text-lg",
+                            "flex-1 h-full min-h-0 overflow-y-auto",
+                            "overscroll-none",
                         )}
                     >
                         {card.back}

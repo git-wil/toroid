@@ -89,9 +89,17 @@ export function ContentSegmentInner({
         return (
             <VideoElement
                 src={segment.url}
+                captions={segment.captions}
                 isAnnoying={segment.isAnnoying}
                 onComplete={checkComplete}
-                onResetProgress={onPrev}
+                onPrev={(legitimate) => {
+                    if (legitimate) {
+                        onPrev?.();
+                    } else {
+                        onNext();
+                        onPrev?.();
+                    }
+                }}
             />
         );
     } else if (segment.type === "card") {
